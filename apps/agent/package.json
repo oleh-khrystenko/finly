@@ -1,0 +1,30 @@
+{
+    "name": "agent",
+    "version": "0.0.1",
+    "description": "ШІ-агенти EasyFin (Telegram, задачі). Окремий застосунок, не залежить від api.",
+    "private": true,
+    "license": "UNLICENSED",
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "start": "node dist/main",
+        "test": "jest"
+    },
+    "dependencies": {
+        "dotenv": "^17.3.1"
+    },
+    "devDependencies": {
+        "@types/jest": "^30.0.0",
+        "@types/node": "^24.9.2",
+        "jest": "^30.2.0",
+        "ts-jest": "^29.4.5",
+        "typescript": "^5.9.3"
+    },
+    "jest": {
+        "rootDir": "src",
+        "testRegex": ".*\\.spec\\.ts$",
+        "transform": {
+            "^.+\\.ts$": "ts-jest"
+        },
+        "testEnvironment": "node"
+    }
+}
