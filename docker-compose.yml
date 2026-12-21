@@ -88,12 +88,10 @@ services:
         networks:
             - internal
 
-    # Ядро ШІ EasyFin (apps/ai-core). Вимкнене, поки на сервері не задані
-    # його змінні: сервіс у профілі `ai-core`, тому звичайний `up` і деплой
-    # його не чіпають. Увімкнути: COMPOSE_PROFILES=ai-core у .env на сервері.
-    # Портів назовні немає: ядро саме ходить у Telegram, до нього не ходять.
+    # Ядро ШІ EasyFin (apps/ai-core). Портів назовні немає: ядро саме ходить
+    # у Telegram, до нього не ходять. Без своїх змінних на сервері падає на
+    # старті і перезапускається, api і web це не зачіпає.
     ai-core:
-        profiles: [ai-core]
         build:
             context: .
             dockerfile: ./apps/ai-core/Dockerfile
