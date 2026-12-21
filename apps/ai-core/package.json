@@ -1,7 +1,7 @@
 {
-    "name": "agent",
+    "name": "ai-core",
     "version": "0.0.1",
-    "description": "ШІ-агенти EasyFin (Telegram, задачі). Окремий застосунок, не залежить від api.",
+    "description": "Ядро ШІ EasyFin: оркестратор, агенти, база знань, інтеграції (Telegram, таск менеджер). Окремо від api.",
     "private": true,
     "license": "UNLICENSED",
     "scripts": {

@@ -1,10 +1,11 @@
-# apps/agent
+# apps/ai-core
 
-ШІ-агенти EasyFin: Telegram асистент Тані, контроль задач.
+Ядро ШІ EasyFin: оркестратор, агенти, база знань (RAG), інтеграції
+(Telegram, таск менеджер). Перші задачі: Telegram асистент Тані і контроль задач.
 
 Окрема сутність у монорепо Finly:
 
-- свій процес і свій контейнер, падіння агента не зачіпає api Фінлі;
+- свій процес і свій контейнер, падіння ядра не зачіпає api Фінлі;
 - свої змінні оточення з префіксом `AGENT_`, api їх не читає;
 - свої дані, окремо від даних Фінлі.
 
@@ -17,9 +18,9 @@
 ## Команди
 
 ```
-pnpm --filter agent build
-pnpm --filter agent start
-pnpm --filter agent test
+pnpm --filter ai-core build
+pnpm --filter ai-core start
+pnpm --filter ai-core test
 ```
 
 Контейнер і деплой ще не підключені: застосунок поки не входить у docker-compose.
