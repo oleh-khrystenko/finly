@@ -1,7 +1,7 @@
 // ============================================================
 // FAIL FAST POLICY (docs/conventions/fail-fast.md):
 // Every env var is required. No fallbacks. No defaults in code.
-// Ядро читає ЛИШЕ свої змінні з префіксом AGENT_ — секрети api Фінлі
+// Ядро читає ЛИШЕ свої змінні з префіксом AI_CORE_ — секрети api Фінлі
 // йому не потрібні, а його секрети не потрібні api.
 // ============================================================
 
@@ -21,8 +21,8 @@ export const getEnvVar = (name: string): string => {
 };
 
 export const loadEnv = () => ({
-    /** Ключ Anthropic з Workspace EasyFin. Окремий від ANTHROPIC_API_KEY api. */
-    AGENT_ANTHROPIC_API_KEY: getEnvVar('AGENT_ANTHROPIC_API_KEY'),
+    /** Ключ Anthropic "telegram" з Workspace EasyFin. Тільки для Telegram асистента. */
+    AI_CORE_ANTHROPIC_TELEGRAM_KEY: getEnvVar('AI_CORE_ANTHROPIC_TELEGRAM_KEY'),
 });
 
-export type AgentEnv = ReturnType<typeof loadEnv>;
+export type AiCoreEnv = ReturnType<typeof loadEnv>;

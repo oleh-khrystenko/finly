@@ -1,7 +1,7 @@
 import { loadEnv } from './env';
 
 describe('loadEnv', () => {
-    const KEY = 'AGENT_ANTHROPIC_API_KEY';
+    const KEY = 'AI_CORE_ANTHROPIC_TELEGRAM_KEY';
     const saved = process.env[KEY];
 
     afterEach(() => {
@@ -16,6 +16,6 @@ describe('loadEnv', () => {
 
     it('віддає ключ, коли він заданий', () => {
         process.env[KEY] = 'sk-ant-test';
-        expect(loadEnv().AGENT_ANTHROPIC_API_KEY).toBe('sk-ant-test');
+        expect(loadEnv().AI_CORE_ANTHROPIC_TELEGRAM_KEY).toBe('sk-ant-test');
     });
 });
