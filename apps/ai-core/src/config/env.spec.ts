@@ -1,21 +1,35 @@
-import { loadEnv } from './env';
+import { loadEnv, loadTelegramAppEnv } from './env';
 
-describe('loadEnv', () => {
-    const KEY = 'AI_CORE_ANTHROPIC_TELEGRAM_KEY';
-    const saved = process.env[KEY];
+const VARS = {
+    AI_CORE_TELEGRAM_API_ID: '12345',
+    AI_CORE_TELEGRAM_API_HASH: 'hash',
+    AI_CORE_MONGODB_URI: 'mongodb://localhost/ai-core',
+    AI_CORE_TELEGRAM_SESSION: 'session',
+    AI_CORE_ANTHROPIC_TELEGRAM_KEY: 'sk-ant-test',
+};
 
+describe('env', () => {
+    const saved = { ...process.env };
+
+    beforeEach(() => Object.assign(process.env, VARS));
     afterEach(() => {
-        if (saved === undefined) delete process.env[KEY];
-        else process.env[KEY] = saved;
+        process.env = { ...saved };
     });
 
-    it('падає без ключа Anthropic', () => {
-        delete process.env[KEY];
-        expect(() => loadEnv()).toThrow(KEY);
+    it('віддає всі змінні, коли вони задані', () => {
+        expect(loadEnv()).toEqual({ ...VARS, AI_CORE_TELEGRAM_API_ID: 12345 });
     });
 
-    it('віддає ключ, коли він заданий', () => {
-        process.env[KEY] = 'sk-ant-test';
-        expect(loadEnv().AI_CORE_ANTHROPIC_TELEGRAM_KEY).toBe('sk-ant-test');
+    it.each(Object.keys(VARS))('падає без %s', (name) => {
+        delete process.env[name];
+        expect(() => loadEnv()).toThrow(name);
     });
+
+    it.each(['0', 'abc', '12x', ' 1'])(
+        'падає на нечисловому API_ID "%s"',
+        (value) => {
+            process.env.AI_CORE_TELEGRAM_API_ID = value;
+            expect(() => loadTelegramAppEnv()).toThrow('positive integer');
+        }
+    );
 });

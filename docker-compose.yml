@@ -88,6 +88,26 @@ services:
         networks:
             - internal
 
+    # Ядро ШІ EasyFin (apps/ai-core). Вимкнене, поки на сервері не задані
+    # його змінні: сервіс у профілі `ai-core`, тому звичайний `up` і деплой
+    # його не чіпають. Увімкнути: COMPOSE_PROFILES=ai-core у .env на сервері.
+    # Портів назовні немає: ядро саме ходить у Telegram, до нього не ходять.
+    ai-core:
+        profiles: [ai-core]
+        build:
+            context: .
+            dockerfile: ./apps/ai-core/Dockerfile
+        restart: unless-stopped
+        environment:
+            - NODE_ENV=${NODE_ENV}
+            - AI_CORE_MONGODB_URI=${AI_CORE_MONGODB_URI}
+            - AI_CORE_TELEGRAM_API_ID=${AI_CORE_TELEGRAM_API_ID}
+            - AI_CORE_TELEGRAM_API_HASH=${AI_CORE_TELEGRAM_API_HASH}
+            - AI_CORE_TELEGRAM_SESSION=${AI_CORE_TELEGRAM_SESSION}
+            - AI_CORE_ANTHROPIC_TELEGRAM_KEY=${AI_CORE_ANTHROPIC_TELEGRAM_KEY}
+        networks:
+            - internal
+
 networks:
     internal:
         driver: bridge
