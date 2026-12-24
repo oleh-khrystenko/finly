@@ -11,7 +11,8 @@
         "telegram:login": "ts-node src/telegram/login.ts",
         "chats:list": "node dist/chats/list-chats.js",
         "chats:allow": "node dist/chats/allow-chat.js allow",
-        "chats:deny": "node dist/chats/allow-chat.js deny"
+        "chats:deny": "node dist/chats/allow-chat.js deny",
+        "chats:history": "node dist/chats/allow-chat.js history"
     },
     "dependencies": {
         "dotenv": "^17.3.1",

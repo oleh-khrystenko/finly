@@ -3,12 +3,15 @@ import { connectDb } from './db/connect';
 import { AllowedChatModel } from './chats/allowed-chat.model';
 import { Allowlist } from './chats/allowlist';
 import { syncDialogs } from './chats/sync-dialogs';
+import { runHistoryImports } from './history/history-import';
+import { createHistoryDeps } from './history/history-deps';
 import { saveMessage } from './messages/save-message';
 import { createTelegramClient } from './telegram/client';
 import { attachListener } from './telegram/listener';
 
 const ALLOWLIST_REFRESH_MS = 30_000;
 const DIALOGS_SYNC_MS = 60 * 60_000;
+const HISTORY_POLL_MS = 30_000;
 
 async function bootstrap(): Promise<void> {
     // Fail fast: без потрібних змінних процес падає одразу на старті.
@@ -43,6 +46,20 @@ async function bootstrap(): Promise<void> {
         );
     await runSync();
     const syncTimer = setInterval(runSync, DIALOGS_SYNC_MS);
+
+    // Наступна перевірка лише після завершення попередньої: паралельних
+    // запитів історії в Telegram бути не може.
+    const historyDeps = createHistoryDeps(client);
+    let historyTimer: NodeJS.Timeout;
+    const pollHistory = async () => {
+        const retryAfterMs = await runHistoryImports(historyDeps);
+        historyTimer = setTimeout(
+            pollHistory,
+            Math.max(HISTORY_POLL_MS, retryAfterMs)
+        );
+    };
+    void pollHistory();
+
     console.log(
         `ai-core: Telegram підключено, дозволених чатів ${allowlist.size}`
     );
@@ -50,6 +67,7 @@ async function bootstrap(): Promise<void> {
     const shutdown = async () => {
         allowlist.stop();
         clearInterval(syncTimer);
+        clearTimeout(historyTimer);
         await client.disconnect();
         await db.disconnect();
         process.exit(0);
